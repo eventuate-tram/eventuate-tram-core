@@ -32,18 +32,12 @@ allprojects {
     if (!project.name.endsWith("-bom")) {
 
         dependencies {
-            if (!project.name.contains("-micronaut")) {
-                testImplementation "org.junit.jupiter:junit-jupiter:$junitVersion"
-                testRuntimeOnly "org.junit.platform:junit-platform-launcher:$junitPlatformLauncherVersion"
-            }
+            testImplementation "org.junit.jupiter:junit-jupiter:$junitVersion"
+            testRuntimeOnly "org.junit.platform:junit-platform-launcher:$junitPlatformLauncherVersion"
             
             testImplementation "org.mockito:mockito-junit-jupiter:$mockitoVersion"
             testImplementation "org.mockito:mockito-core:$mockitoVersion"
 
-            constraints {
-                annotationProcessor("io.micronaut.configuration:micronaut-openapi:1.5.3")
-                implementation("io.micronaut.configuration:micronaut-openapi:1.5.3")
-            }
       }
 
     }

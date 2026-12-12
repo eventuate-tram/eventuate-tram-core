@@ -1,6 +1,5 @@
 package io.eventuate.tram.jdbc.optimistic.locking.common.test;
 
-import io.micronaut.core.annotation.Introspected;
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Entity;
@@ -13,7 +12,6 @@ import jakarta.persistence.Version;
 @Entity
 @Table(name="Customer")
 @Access(AccessType.FIELD)
-@Introspected
 public class TestEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

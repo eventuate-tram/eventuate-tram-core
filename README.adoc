@@ -9,7 +9,7 @@ This project is part of http://eventuate.io[Eventuate], which is a microservices
 
 [cols="a,a"]
 |===
-| Spring/Micronaut
+| Spring
 | image::https://img.shields.io/maven-central/v/io.eventuate.tram.core/eventuate-tram-bom[link="https://search.maven.org/artifact/io.eventuate.tram.core/eventuate-tram-bom"]
 | Quarkus
 | image::https://img.shields.io/maven-central/v/io.eventuate.tram.core/eventuate-tram-quarkus-bom[link="https://search.maven.org/artifact/io.eventuate.tram.core/eventuate-tram-bom"]
@@ -64,7 +64,7 @@ The Eventuate CDC service works in one of two ways:
 Languages:
 
 * Spring Boot
-* Micronaut
+* Micronaut - see https://github.com/eventuate-tram/eventuate-tram-core-micronaut
 * Quarkus - see https://github.com/eventuate-tram/eventuate-tram-core-quarkus
 * .NET - see https://github.com/eventuate-tram/eventuate-tram-core-dotnet[this project]
 

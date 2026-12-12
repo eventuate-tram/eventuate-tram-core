@@ -1,6 +1,0 @@
-datasources:
-  default:
-    url: jdbc:h2:mem:testdb
-    username: sa
-    password: test
-    driverClassName: org.h2.Driver
