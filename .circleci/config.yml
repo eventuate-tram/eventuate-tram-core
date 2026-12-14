@@ -1,6 +1,6 @@
 version: 2.1
 orbs:
-  eventuate-gradle-build-and-test: "eventuate_io/eventuate-gradle-build-and-test@0.2.10"
+  eventuate-gradle-build-and-test: "eventuate_io/eventuate-gradle-build-and-test@0.2.11"
 workflows:
   version: 2
   build-test-and-deploy:
@@ -8,39 +8,48 @@ workflows:
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-kafka
           script: ./build-and-test-all-mysql-binlog-kafka.sh
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-kafka-customdb
           script: ./build-and-test-all-mysql-binlog-kafka.sh --custom-db
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-redis
           script: ./build-and-test-all-mysql-binlog-redis.sh
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: postgres-wal-rabbitmq
           script: ./build-and-test-all-postgres-wal-rabbitmq.sh
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mssql-polling-activemq
           script: ./build-and-test-all-mssql-polling-activemq.sh
+          gradle_build_cache: true
           java_version_to_install: "17"
 
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-kafka-dbid
           script: ./build-and-test-all-mysql-binlog-kafka.sh --db-id
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-redis-dbid
           script: ./build-and-test-all-mysql-binlog-redis.sh --db-id
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: postgres-wal-rabbitmq-dbid
           script: ./build-and-test-all-postgres-wal-rabbitmq.sh --db-id
+          gradle_build_cache: true
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mssql-polling-activemq-dbid
           script: ./build-and-test-all-mssql-polling-activemq.sh --db-id
+          gradle_build_cache: true
           java_version_to_install: "17"
 
       - eventuate-gradle-build-and-test/build-and-test:
