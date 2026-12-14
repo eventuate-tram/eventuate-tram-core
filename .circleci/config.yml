@@ -6,7 +6,7 @@ workflows:
   build-test-and-deploy:
     jobs:
       - eventuate-gradle-build-and-test/build-and-test:
-          name: mysql-binlog-kafka
-          script: ./build-and-test-all-mysql-binlog-kafka.sh
+          name: postgres-wal-rabbitmq-dbid
+          script: ./build-and-test-all-postgres-wal-rabbitmq.sh --db-id
           gradle_build_cache: true
           java_version_to_install: "17"
