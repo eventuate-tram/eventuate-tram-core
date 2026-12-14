@@ -74,24 +74,49 @@ dockerCompose {
     removeOrphans = true
     retainContainersOnStartupFailure = true
 
-    mysqlbinlogkafka {
+    mysqlBinlogKafka {
         projectName = null
         useComposeFiles = ["docker-compose-mysql-binlog-kafka.yml"]
     }
 
-    mysqlbinlogredis {
+    mysqlBinlogRedis {
         projectName = null
         useComposeFiles = ["docker-compose-mysql-binlog-redis.yml"]
+        environment.put "SPRING_PROFILES_ACTIVE", "Redis"
     }
 
-    mssqlpollingactivemq {
+    mssqlPollingActivemq {
         projectName = null
         useComposeFiles = ["docker-compose-mssql-polling-activemq.yml"]
+        environment.put "SPRING_PROFILES_ACTIVE", "EventuatePolling,ActiveMQ,mssql"
     }
 
-    postgreswalrabbitmq {
+    postgresWalRabbitmq {
         projectName = null
         useComposeFiles = ["docker-compose-postgres-wal-rabbitmq.yml"]
+        environment.put "SPRING_PROFILES_ACTIVE", "PostgresWal,RabbitMQ,postgres"
+    }
+}
+
+apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
+
+testVariants {
+    variant('mysqlBinlogKafka') {
+        database 'mysql'; broker 'kafka'
+        variant('DbId')     { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+        variant('CustomDb') { optIn true }
+    }
+    variant('mysqlBinlogRedis') {
+        database 'mysql'; broker 'redis'; environment SPRING_PROFILES_ACTIVE: 'Redis'
+        variant('DbId') { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('postgresWalRabbitmq') {
+        database 'postgres'; broker 'rabbitmq'; environment SPRING_PROFILES_ACTIVE: 'PostgresWal,RabbitMQ,postgres'
+        variant('DbId') { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('mssqlPollingActivemq') {
+        database 'mssql'; broker 'activemq'; environment SPRING_PROFILES_ACTIVE: 'EventuatePolling,ActiveMQ,mssql'
+        variant('DbId') { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
     }
 }
 tasks.withType(Test).configureEach {

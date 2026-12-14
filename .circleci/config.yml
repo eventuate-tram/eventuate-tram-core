@@ -10,6 +10,10 @@ workflows:
           script: ./build-and-test-all-mysql-binlog-kafka.sh
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
+          name: mysql-binlog-kafka-customdb
+          script: ./build-and-test-all-mysql-binlog-kafka.sh --custom-db
+          java_version_to_install: "17"
+      - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-redis
           script: ./build-and-test-all-mysql-binlog-redis.sh
           java_version_to_install: "17"
@@ -24,19 +28,19 @@ workflows:
 
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-kafka-dbid
-          script: TEST_DB_ID=yes ./build-and-test-all-mysql-binlog-kafka.sh
+          script: ./build-and-test-all-mysql-binlog-kafka.sh --db-id
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mysql-binlog-redis-dbid
-          script: TEST_DB_ID=yes ./build-and-test-all-mysql-binlog-redis.sh
+          script: ./build-and-test-all-mysql-binlog-redis.sh --db-id
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: postgres-wal-rabbitmq-dbid
-          script: TEST_DB_ID=yes ./build-and-test-all-postgres-wal-rabbitmq.sh
+          script: ./build-and-test-all-postgres-wal-rabbitmq.sh --db-id
           java_version_to_install: "17"
       - eventuate-gradle-build-and-test/build-and-test:
           name: mssql-polling-activemq-dbid
-          script: TEST_DB_ID=yes ./build-and-test-all-mssql-polling-activemq.sh
+          script: ./build-and-test-all-mssql-polling-activemq.sh --db-id
           java_version_to_install: "17"
 
       - eventuate-gradle-build-and-test/build-and-test:
@@ -47,6 +51,7 @@ workflows:
             - publish
           requires:
             - mysql-binlog-kafka
+            - mysql-binlog-kafka-customdb
             - mysql-binlog-redis
             - postgres-wal-rabbitmq
             - mssql-polling-activemq

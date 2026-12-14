@@ -12,10 +12,17 @@ dependencies {
 }
 
 test {
-    def  testCustomDBVariable = System.env['TEST_CUSTOM_DB']
-    if (testCustomDBVariable != 'true') {
-        exclude '**/TramCommandsDBBrokerIntegrationCustomDBTest**'
-    }
+    exclude '**/TramCommandsDBBrokerIntegrationCustomDBTest**'
     forkEvery 1
     useJUnitPlatform()
+}
+
+testVariants {
+    optIn 'mysqlBinlogKafkaCustomDb'
+    configureEach { variant, task ->
+        if (variant.name == 'mysqlBinlogKafkaCustomDb')
+            task.include '**/TramCommandsDBBrokerIntegrationCustomDBTest*'
+        else
+            task.exclude '**/TramCommandsDBBrokerIntegrationCustomDBTest**'
+    }
 }

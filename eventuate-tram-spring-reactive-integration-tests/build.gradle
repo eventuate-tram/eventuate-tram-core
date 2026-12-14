@@ -13,9 +13,12 @@ dependencies {
 }
 
 test {
-    def  profile = System.env['SPRING_PROFILES_ACTIVE']
-    if (profile != null && profile != "" && (!profile.toLowerCase().contains("mysql") || profile.toLowerCase().contains("redis"))) {
-        exclude '**/**'
-    }
     useJUnitPlatform()
+}
+
+testVariants {
+    configureEach { variant, task ->
+        if (variant.database != 'mysql' || variant.broker == 'redis')
+            task.enabled = false
+    }
 }

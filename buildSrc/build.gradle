@@ -1,0 +1,17 @@
+plugins {
+    id 'groovy'
+    id 'java-gradle-plugin'
+}
+
+dependencies {
+    implementation localGroovy()
+}
+
+gradlePlugin {
+    plugins {
+        testVariants {
+            id = 'io.eventuate.plugins.gradle.testvariants.TestVariants'
+            implementationClass = 'io.eventuate.plugins.gradle.testvariants.TestVariantsPlugin'
+        }
+    }
+}
