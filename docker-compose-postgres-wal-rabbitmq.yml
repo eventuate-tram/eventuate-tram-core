@@ -11,6 +11,12 @@ services:
     image: eventuateio/eventuate-rabbitmq:0.3.0.RELEASE
     ports:
       - 5672:5672
+    # The image is amd64 only, so on an ARM machine it starts slowly, under emulation
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "node_health_check"]
+      interval: 5s
+      timeout: 30s
+      retries: 30
 
   postgres:
     image: eventuateio/eventuate-postgres:${EVENTUATE_COMMON_DATABASE_VERSION}
@@ -26,9 +32,12 @@ services:
     ports:
       - "8099:8080"
     depends_on:
-      - postgres
-      - rabbitmq
-      - zookeeper
+      postgres:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      zookeeper:
+        condition: service_started
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres/eventuate
       SPRING_DATASOURCE_USERNAME: eventuate
